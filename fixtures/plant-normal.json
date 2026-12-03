@@ -1,0 +1,1044 @@
+[
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/eq",
+      "command_id": "plant-normal/0:eq",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "equalizer",
+      "config": {
+        "capacity": 200
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/sep",
+      "command_id": "plant-normal/1:sep",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "separator",
+      "config": {
+        "area": 10,
+        "duration": 1,
+        "max_flux": 10,
+        "max_loss": 10
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/tight-sep",
+      "command_id": "plant-normal/2:tight-sep",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "separator",
+      "config": {
+        "area": 1,
+        "duration": 1,
+        "max_flux": 1,
+        "max_loss": 10
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/main",
+      "command_id": "plant-normal/3:main",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 100,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 60,
+        "y": "1/4",
+        "previous": {
+          "M": 100,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/spare",
+      "command_id": "plant-normal/4:spare",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 100,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 60,
+        "y": "1/4",
+        "previous": {
+          "M": 100,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/small",
+      "command_id": "plant-normal/5:small",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 40,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 10,
+        "y": "1/4",
+        "previous": {
+          "M": 40,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/road",
+      "command_id": "plant-normal/6:road",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "road",
+        "effective": "2026-01-01T00:00:00+00:00",
+        "limits": {
+          "B": 150,
+          "I": 50,
+          "D": 60
+        },
+        "contact": 30,
+        "valid": 120
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/cooling",
+      "command_id": "plant-normal/7:cooling",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "cooling",
+        "effective": "2026-01-01T00:00:00+00:00",
+        "limits": {
+          "B": 100,
+          "I": 30,
+          "D": 30
+        },
+        "contact": 45,
+        "valid": 90
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/cooling-v2",
+      "command_id": "plant-normal/8:cooling-v2",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "cooling",
+        "effective": "2026-01-01T02:25:00+00:00",
+        "limits": {
+          "B": 100,
+          "I": 25,
+          "D": 30
+        },
+        "contact": 45,
+        "valid": 90
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/machine",
+      "command_id": "plant-normal/9:machine",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "machine",
+      "config": {
+        "max_wet": 120000,
+        "min_dose": 1,
+        "max_dose": 2,
+        "categories": [
+          "普通"
+        ]
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/drug",
+      "command_id": "plant-normal/10:drug",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "drug",
+      "config": {
+        "stock": 300
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/receiver",
+      "command_id": "plant-normal/11:receiver",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "receiver",
+      "config": {
+        "limit": 20000,
+        "categories": [
+          "普通"
+        ]
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/tank",
+      "command_id": "plant-normal/12:tank",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "tank",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/other",
+      "command_id": "plant-normal/13:other",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "tank",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/prior",
+      "command_id": "plant-normal/14:prior",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 60,
+        "B": 8,
+        "I": 2,
+        "D": 2
+      },
+      "source_pool": "plant-normal/main",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/other-p",
+      "command_id": "plant-normal/15:other-p",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 50,
+        "B": 8,
+        "I": 2,
+        "D": 2
+      },
+      "source_pool": "plant-normal/spare",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/priorfill",
+      "command_id": "plant-normal/16:priorfill",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 1,
+      "tank": "plant-normal/tank",
+      "product": "plant-normal/prior"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/otherfill",
+      "command_id": "plant-normal/17:otherfill",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 1,
+      "tank": "plant-normal/other",
+      "product": "plant-normal/other-p"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/initialcontact",
+      "command_id": "plant-normal/18:initialcontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-normal/tank",
+      "generation": 1,
+      "start": "2026-01-01T00:01:00+00:00",
+      "end": "2026-01-01T00:46:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/initial",
+      "command_id": "plant-normal/19:initial",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-normal/tank",
+      "generation": 1,
+      "contact": "plant-normal/initialcontact",
+      "sampled": "2026-01-01T00:46:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling"
+      ],
+      "values": {
+        "B": 80,
+        "I": 20,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/other-goodcontact",
+      "command_id": "plant-normal/20:other-goodcontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-normal/other",
+      "generation": 1,
+      "start": "2026-01-01T00:01:00+00:00",
+      "end": "2026-01-01T00:46:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/other-good",
+      "command_id": "plant-normal/21:other-good",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-normal/other",
+      "generation": 1,
+      "contact": "plant-normal/other-goodcontact",
+      "sampled": "2026-01-01T00:46:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling"
+      ],
+      "values": {
+        "B": 80,
+        "I": 20,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/prior-res",
+      "command_id": "plant-normal/22:prior-res",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:47:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-normal/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 20,
+      "start": "2026-01-01T00:47:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/unaffected",
+      "command_id": "plant-normal/23:unaffected",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:47:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-normal/other",
+      "use": "road",
+      "user": "用户road",
+      "water": 10,
+      "start": "2026-01-01T00:47:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/feed",
+      "command_id": "plant-normal/24:feed",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:48:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:48:00+00:00",
+      "end": "2026-01-01T00:48:00+00:00",
+      "material": {
+        "water": 100,
+        "B": 40,
+        "I": 4
+      },
+      "sample": {
+        "id": "plant-normal/feedlab",
+        "lab": "化验台",
+        "influent": "plant-normal/feed",
+        "start": "2026-01-01T00:48:00+00:00",
+        "end": "2026-01-01T00:48:00+00:00",
+        "at": "2026-01-01T00:48:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/feedblend",
+      "command_id": "plant-normal/25:feedblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:48:00+00:00",
+      "expected_version": 1,
+      "tank": "plant-normal/eq",
+      "influent": "plant-normal/feed"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-normal/p1",
+      "command_id": "plant-normal/26:p1",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:49:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-normal/eq",
+      "water": 100,
+      "cycle": 1,
+      "candidates": [
+        "plant-normal/main"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/r1",
+      "command_id": "plant-normal/27:r1",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:50:00+00:00",
+      "expected_version": 1,
+      "plan": "plant-normal/p1",
+      "branches": {
+        "plant-normal/main": {
+          "id": "plant-normal/r1main",
+          "water": 100,
+          "oxygen": 40,
+          "R": 40
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "settle",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/s1",
+      "command_id": "plant-normal/28:s1",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:51:00+00:00",
+      "expected_version": 2,
+      "reaction": "plant-normal/r1main",
+      "separator": "plant-normal/sep",
+      "separator_version": 1,
+      "witness": "交接见证",
+      "H": 70,
+      "U": 60,
+      "W": 8,
+      "effluent": 40,
+      "return_water": 0,
+      "sludge_water": 60,
+      "product": "plant-normal/s1water",
+      "raw": "plant-normal/s1raw",
+      "category": "普通"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/initial-take",
+      "command_id": "plant-normal/29:initial-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:52:00+00:00",
+      "expected_version": 1,
+      "reservation": "plant-normal/prior-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 20
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/unaffected-take",
+      "command_id": "plant-normal/30:unaffected-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:52:00+00:00",
+      "expected_version": 1,
+      "reservation": "plant-normal/unaffected",
+      "use": "road",
+      "user": "用户road",
+      "water": 10
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/next",
+      "command_id": "plant-normal/31:next",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:53:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:53:00+00:00",
+      "end": "2026-01-01T00:53:00+00:00",
+      "material": {
+        "water": 100,
+        "B": 40,
+        "I": 4
+      },
+      "sample": {
+        "id": "plant-normal/nextlab",
+        "lab": "化验台",
+        "influent": "plant-normal/next",
+        "start": "2026-01-01T00:53:00+00:00",
+        "end": "2026-01-01T00:53:00+00:00",
+        "at": "2026-01-01T00:53:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/nextblend",
+      "command_id": "plant-normal/32:nextblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:53:00+00:00",
+      "expected_version": 3,
+      "tank": "plant-normal/eq",
+      "influent": "plant-normal/next"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-normal/next-plan",
+      "command_id": "plant-normal/33:next-plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:54:00+00:00",
+      "expected_version": 4,
+      "tank": "plant-normal/eq",
+      "water": 100,
+      "cycle": 2,
+      "candidates": [
+        "plant-normal/main"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/next-r",
+      "command_id": "plant-normal/34:next-r",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:55:00+00:00",
+      "expected_version": 1,
+      "plan": "plant-normal/next-plan",
+      "branches": {
+        "plant-normal/main": {
+          "id": "plant-normal/next-rmain",
+          "water": 100,
+          "oxygen": 40,
+          "R": 40
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "settle",
+    "expect": [
+      "accepted",
+      "FLUX_LIMIT"
+    ],
+    "payload": {
+      "id": "plant-normal/next-s",
+      "command_id": "plant-normal/35:next-s",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:56:00+00:00",
+      "expected_version": 4,
+      "reaction": "plant-normal/next-rmain",
+      "separator": "plant-normal/tight-sep",
+      "separator_version": 1,
+      "witness": "交接见证",
+      "H": 70,
+      "U": 70,
+      "W": 0,
+      "effluent": 100,
+      "return_water": 0,
+      "sludge_water": 0,
+      "product": "plant-normal/next-swater",
+      "raw": "plant-normal/next-sraw",
+      "category": "普通"
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/f12",
+      "command_id": "plant-normal/36:f12",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:07:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T01:07:00+00:00",
+      "end": "2026-01-01T01:07:00+00:00",
+      "material": {
+        "water": 40,
+        "B": 12,
+        "I": 0
+      },
+      "sample": {
+        "id": "plant-normal/f12lab",
+        "lab": "化验台",
+        "influent": "plant-normal/f12",
+        "start": "2026-01-01T01:07:00+00:00",
+        "end": "2026-01-01T01:07:00+00:00",
+        "at": "2026-01-01T01:07:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/f12blend",
+      "command_id": "plant-normal/37:f12blend",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:07:00+00:00",
+      "expected_version": 5,
+      "tank": "plant-normal/eq",
+      "influent": "plant-normal/f12"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-normal/pre-filter",
+      "command_id": "plant-normal/38:pre-filter",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:08:00+00:00",
+      "expected_version": 6,
+      "tank": "plant-normal/eq",
+      "water": 40,
+      "cycle": 1,
+      "candidates": [
+        "plant-normal/small"
+      ]
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "start",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/job",
+      "command_id": "plant-normal/39:job",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:09:00+00:00",
+      "expected_version": 1,
+      "raw": "plant-normal/s1raw",
+      "machine": "plant-normal/machine",
+      "drug": "plant-normal/drug",
+      "wet": 60008,
+      "allowance": 100
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/plant-segment",
+      "command_id": "plant-normal/40:plant-segment",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:10:00+00:00",
+      "expected_version": 1,
+      "job": "plant-normal/job",
+      "authorization": "plant-normal/job",
+      "wet": 60008,
+      "dose": 61,
+      "cake": {
+        "water": 20,
+        "D": 8
+      },
+      "filtrate": {
+        "water": 39,
+        "I": "12/5"
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "清洗",
+      "cake_id": "plant-normal/cake",
+      "filtrate_id": "plant-normal/filter"
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-normal/filter-blend",
+      "command_id": "plant-normal/41:filter-blend",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:11:00+00:00",
+      "expected_version": 6,
+      "tank": "plant-normal/eq",
+      "influent": "plant-normal/filter",
+      "sample": {
+        "id": "plant-normal/filter-lab",
+        "lab": "厂内化验",
+        "influent": "plant-normal/filter",
+        "start": "2026-01-01T01:10:00+00:00",
+        "end": "2026-01-01T01:11:00+00:00",
+        "at": "2026-01-01T01:11:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "refused",
+      "STALE_VERSION"
+    ],
+    "payload": {
+      "id": "plant-normal/old-plan",
+      "command_id": "plant-normal/42:old-plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:12:00+00:00",
+      "expected_version": 1,
+      "plan": "plant-normal/pre-filter",
+      "branches": {
+        "plant-normal/small": {
+          "id": "plant-normal/old-plansmall",
+          "water": 40,
+          "oxygen": 12,
+          "R": 12
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-normal/with-filter",
+      "command_id": "plant-normal/43:with-filter",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:13:00+00:00",
+      "expected_version": 7,
+      "tank": "plant-normal/eq",
+      "water": 79,
+      "cycle": 1,
+      "candidates": [
+        "plant-normal/small"
+      ]
+    }
+  }
+]

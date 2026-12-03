@@ -1,0 +1,337 @@
+[
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/eq",
+      "command_id": "process-normal/0:eq",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "equalizer",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/a",
+      "command_id": "process-normal/1:a",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 15,
+        "O": 100,
+        "M": 100,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 60,
+        "y": "1/4",
+        "previous": {
+          "M": 100,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/b",
+      "command_id": "process-normal/2:b",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 15,
+        "O": 100,
+        "M": 100,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 60,
+        "y": "1/4",
+        "previous": {
+          "M": 100,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/sep",
+      "command_id": "process-normal/3:sep",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "separator",
+      "config": {
+        "area": 10,
+        "duration": 1,
+        "max_flux": 10,
+        "max_loss": 10
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/first",
+      "command_id": "process-normal/4:first",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:01:00+00:00",
+      "end": "2026-01-01T00:01:00+00:00",
+      "material": {
+        "water": 60,
+        "B": 12,
+        "I": 3
+      },
+      "sample": {
+        "id": "process-normal/firstlab",
+        "lab": "化验台",
+        "influent": "process-normal/first",
+        "start": "2026-01-01T00:01:00+00:00",
+        "end": "2026-01-01T00:01:00+00:00",
+        "at": "2026-01-01T00:01:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/firstblend",
+      "command_id": "process-normal/5:firstblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 1,
+      "tank": "process-normal/eq",
+      "influent": "process-normal/first"
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/second",
+      "command_id": "process-normal/6:second",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:02:00+00:00",
+      "end": "2026-01-01T00:02:00+00:00",
+      "material": {
+        "water": 40,
+        "B": 8,
+        "I": 1
+      },
+      "sample": {
+        "id": "process-normal/secondlab",
+        "lab": "化验台",
+        "influent": "process-normal/second",
+        "start": "2026-01-01T00:02:00+00:00",
+        "end": "2026-01-01T00:02:00+00:00",
+        "at": "2026-01-01T00:02:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/secondblend",
+      "command_id": "process-normal/7:secondblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 2,
+      "tank": "process-normal/eq",
+      "influent": "process-normal/second"
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "MISSING_EVIDENCE"
+    ],
+    "payload": {
+      "id": "process-normal/missing",
+      "command_id": "process-normal/8:missing",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:03:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:03:00+00:00",
+      "end": "2026-01-01T00:03:00+00:00",
+      "material": {
+        "water": 1,
+        "B": 0,
+        "I": 0
+      },
+      "sample": null
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SPLIT"
+    ],
+    "payload": {
+      "id": "process-normal/plan",
+      "command_id": "process-normal/9:plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:05:00+00:00",
+      "expected_version": 3,
+      "tank": "process-normal/eq",
+      "water": 25,
+      "cycle": 1,
+      "candidates": [
+        "process-normal/a",
+        "process-normal/b"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/actual",
+      "command_id": "process-normal/10:actual",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:06:00+00:00",
+      "expected_version": 1,
+      "plan": "process-normal/plan",
+      "branches": {
+        "process-normal/a": {
+          "id": "process-normal/actuala",
+          "water": "25/2",
+          "oxygen": 2,
+          "R": 2
+        },
+        "process-normal/b": {
+          "id": "process-normal/actualb",
+          "water": "25/2",
+          "oxygen": "5/2",
+          "R": "5/2"
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "settle",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/a-set",
+      "command_id": "process-normal/11:a-set",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:07:00+00:00",
+      "expected_version": 2,
+      "reaction": "process-normal/actuala",
+      "separator": "process-normal/sep",
+      "separator_version": 1,
+      "witness": "交接见证",
+      "H": 10,
+      "U": 9,
+      "W": 0,
+      "effluent": "25/2",
+      "return_water": 0,
+      "sludge_water": 0,
+      "product": "process-normal/a-setwater",
+      "raw": "process-normal/a-setraw",
+      "category": "普通"
+    }
+  },
+  {
+    "group": "process",
+    "action": "settle",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "process-normal/b-set",
+      "command_id": "process-normal/12:b-set",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:07:00+00:00",
+      "expected_version": 2,
+      "reaction": "process-normal/actualb",
+      "separator": "process-normal/sep",
+      "separator_version": 1,
+      "witness": "交接见证",
+      "H": 10,
+      "U": 10,
+      "W": 0,
+      "effluent": "25/2",
+      "return_water": 0,
+      "sludge_water": 0,
+      "product": "process-normal/b-setwater",
+      "raw": "process-normal/b-setraw",
+      "category": "普通"
+    }
+  }
+]

@@ -1,0 +1,1275 @@
+[
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/eq",
+      "command_id": "plant-failure/0:eq",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "equalizer",
+      "config": {
+        "capacity": 200
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/sep",
+      "command_id": "plant-failure/1:sep",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "separator",
+      "config": {
+        "area": 10,
+        "duration": 1,
+        "max_flux": 10,
+        "max_loss": 10
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/tight-sep",
+      "command_id": "plant-failure/2:tight-sep",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "separator",
+      "config": {
+        "area": 1,
+        "duration": 1,
+        "max_flux": 1,
+        "max_loss": 10
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/main",
+      "command_id": "plant-failure/3:main",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 100,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 60,
+        "y": "1/4",
+        "previous": {
+          "M": 100,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/spare",
+      "command_id": "plant-failure/4:spare",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 100,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 60,
+        "y": "1/4",
+        "previous": {
+          "M": 100,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/small",
+      "command_id": "plant-failure/5:small",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 40,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 10,
+        "y": "1/4",
+        "previous": {
+          "M": 40,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/road",
+      "command_id": "plant-failure/6:road",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "road",
+        "effective": "2026-01-01T00:00:00+00:00",
+        "limits": {
+          "B": 150,
+          "I": 50,
+          "D": 60
+        },
+        "contact": 30,
+        "valid": 120
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/cooling",
+      "command_id": "plant-failure/7:cooling",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "cooling",
+        "effective": "2026-01-01T00:00:00+00:00",
+        "limits": {
+          "B": 100,
+          "I": 30,
+          "D": 30
+        },
+        "contact": 45,
+        "valid": 90
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/cooling-v2",
+      "command_id": "plant-failure/8:cooling-v2",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "cooling",
+        "effective": "2026-01-01T02:25:00+00:00",
+        "limits": {
+          "B": 100,
+          "I": 25,
+          "D": 30
+        },
+        "contact": 45,
+        "valid": 90
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/machine",
+      "command_id": "plant-failure/9:machine",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "machine",
+      "config": {
+        "max_wet": 120000,
+        "min_dose": 1,
+        "max_dose": 2,
+        "categories": [
+          "普通"
+        ]
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/drug",
+      "command_id": "plant-failure/10:drug",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "drug",
+      "config": {
+        "stock": 300
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/receiver",
+      "command_id": "plant-failure/11:receiver",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "receiver",
+      "config": {
+        "limit": 20000,
+        "categories": [
+          "普通"
+        ]
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/tank",
+      "command_id": "plant-failure/12:tank",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "tank",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/other",
+      "command_id": "plant-failure/13:other",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "tank",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/prior",
+      "command_id": "plant-failure/14:prior",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 60,
+        "B": 8,
+        "I": 2,
+        "D": 2
+      },
+      "source_pool": "plant-failure/main",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/other-p",
+      "command_id": "plant-failure/15:other-p",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 50,
+        "B": 8,
+        "I": 2,
+        "D": 2
+      },
+      "source_pool": "plant-failure/spare",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/priorfill",
+      "command_id": "plant-failure/16:priorfill",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 1,
+      "tank": "plant-failure/tank",
+      "product": "plant-failure/prior"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/otherfill",
+      "command_id": "plant-failure/17:otherfill",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 1,
+      "tank": "plant-failure/other",
+      "product": "plant-failure/other-p"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/initialcontact",
+      "command_id": "plant-failure/18:initialcontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-failure/tank",
+      "generation": 1,
+      "start": "2026-01-01T00:01:00+00:00",
+      "end": "2026-01-01T00:46:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/initial",
+      "command_id": "plant-failure/19:initial",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-failure/tank",
+      "generation": 1,
+      "contact": "plant-failure/initialcontact",
+      "sampled": "2026-01-01T00:46:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling"
+      ],
+      "values": {
+        "B": 80,
+        "I": 20,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/other-goodcontact",
+      "command_id": "plant-failure/20:other-goodcontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-failure/other",
+      "generation": 1,
+      "start": "2026-01-01T00:01:00+00:00",
+      "end": "2026-01-01T00:46:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/other-good",
+      "command_id": "plant-failure/21:other-good",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-failure/other",
+      "generation": 1,
+      "contact": "plant-failure/other-goodcontact",
+      "sampled": "2026-01-01T00:46:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling"
+      ],
+      "values": {
+        "B": 80,
+        "I": 20,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/prior-res",
+      "command_id": "plant-failure/22:prior-res",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:47:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-failure/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 20,
+      "start": "2026-01-01T00:47:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/unaffected",
+      "command_id": "plant-failure/23:unaffected",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:47:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-failure/other",
+      "use": "road",
+      "user": "用户road",
+      "water": 10,
+      "start": "2026-01-01T00:47:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/feed",
+      "command_id": "plant-failure/24:feed",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:48:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:48:00+00:00",
+      "end": "2026-01-01T00:48:00+00:00",
+      "material": {
+        "water": 100,
+        "B": 40,
+        "I": 4
+      },
+      "sample": {
+        "id": "plant-failure/feedlab",
+        "lab": "化验台",
+        "influent": "plant-failure/feed",
+        "start": "2026-01-01T00:48:00+00:00",
+        "end": "2026-01-01T00:48:00+00:00",
+        "at": "2026-01-01T00:48:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/feedblend",
+      "command_id": "plant-failure/25:feedblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:48:00+00:00",
+      "expected_version": 1,
+      "tank": "plant-failure/eq",
+      "influent": "plant-failure/feed"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-failure/p1",
+      "command_id": "plant-failure/26:p1",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:49:00+00:00",
+      "expected_version": 2,
+      "tank": "plant-failure/eq",
+      "water": 100,
+      "cycle": 1,
+      "candidates": [
+        "plant-failure/main"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/r1",
+      "command_id": "plant-failure/27:r1",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:50:00+00:00",
+      "expected_version": 1,
+      "plan": "plant-failure/p1",
+      "branches": {
+        "plant-failure/main": {
+          "id": "plant-failure/r1main",
+          "water": 100,
+          "oxygen": 40,
+          "R": 40
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "settle",
+    "expect": [
+      "accepted",
+      "SOLIDS_LOSS_LIMIT"
+    ],
+    "payload": {
+      "id": "plant-failure/s1",
+      "command_id": "plant-failure/28:s1",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:51:00+00:00",
+      "expected_version": 2,
+      "reaction": "plant-failure/r1main",
+      "separator": "plant-failure/sep",
+      "separator_version": 1,
+      "witness": "交接见证",
+      "H": 70,
+      "U": 15,
+      "W": 10,
+      "effluent": 40,
+      "return_water": 0,
+      "sludge_water": 60,
+      "product": "plant-failure/s1water",
+      "raw": "plant-failure/s1raw",
+      "category": "普通"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "refused",
+      "RESERVATION_INACTIVE"
+    ],
+    "payload": {
+      "id": "plant-failure/initial-take",
+      "command_id": "plant-failure/29:initial-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:52:00+00:00",
+      "expected_version": 2,
+      "reservation": "plant-failure/prior-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 20
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/unaffected-take",
+      "command_id": "plant-failure/30:unaffected-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:52:00+00:00",
+      "expected_version": 1,
+      "reservation": "plant-failure/unaffected",
+      "use": "road",
+      "user": "用户road",
+      "water": 10
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/next",
+      "command_id": "plant-failure/31:next",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:53:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:53:00+00:00",
+      "end": "2026-01-01T00:53:00+00:00",
+      "material": {
+        "water": 100,
+        "B": 40,
+        "I": 4
+      },
+      "sample": {
+        "id": "plant-failure/nextlab",
+        "lab": "化验台",
+        "influent": "plant-failure/next",
+        "start": "2026-01-01T00:53:00+00:00",
+        "end": "2026-01-01T00:53:00+00:00",
+        "at": "2026-01-01T00:53:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/nextblend",
+      "command_id": "plant-failure/32:nextblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:53:00+00:00",
+      "expected_version": 3,
+      "tank": "plant-failure/eq",
+      "influent": "plant-failure/next"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "HELD"
+    ],
+    "payload": {
+      "id": "plant-failure/next-plan",
+      "command_id": "plant-failure/33:next-plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:54:00+00:00",
+      "expected_version": 4,
+      "tank": "plant-failure/eq",
+      "water": 100,
+      "cycle": 2,
+      "candidates": [
+        "plant-failure/main"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-failure/spare-plan",
+      "command_id": "plant-failure/34:spare-plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:55:00+00:00",
+      "expected_version": 4,
+      "tank": "plant-failure/eq",
+      "water": 100,
+      "cycle": 1,
+      "candidates": [
+        "plant-failure/spare"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/spare-r",
+      "command_id": "plant-failure/35:spare-r",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:56:00+00:00",
+      "expected_version": 1,
+      "plan": "plant-failure/spare-plan",
+      "branches": {
+        "plant-failure/spare": {
+          "id": "plant-failure/spare-rspare",
+          "water": 100,
+          "oxygen": 40,
+          "R": 40
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "settle",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/spare-s",
+      "command_id": "plant-failure/36:spare-s",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:57:00+00:00",
+      "expected_version": 2,
+      "reaction": "plant-failure/spare-rspare",
+      "separator": "plant-failure/sep",
+      "separator_version": 1,
+      "witness": "交接见证",
+      "H": 70,
+      "U": 70,
+      "W": 0,
+      "effluent": 100,
+      "return_water": 0,
+      "sludge_water": 0,
+      "product": "plant-failure/spare-swater",
+      "raw": "plant-failure/spare-sraw",
+      "category": "普通"
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/recovery-feed",
+      "command_id": "plant-failure/37:recovery-feed",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:58:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:58:00+00:00",
+      "end": "2026-01-01T00:58:00+00:00",
+      "material": {
+        "water": 40,
+        "B": 24,
+        "I": 0
+      },
+      "sample": {
+        "id": "plant-failure/recovery-feedlab",
+        "lab": "化验台",
+        "influent": "plant-failure/recovery-feed",
+        "start": "2026-01-01T00:58:00+00:00",
+        "end": "2026-01-01T00:58:00+00:00",
+        "at": "2026-01-01T00:58:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/recovery-feedblend",
+      "command_id": "plant-failure/38:recovery-feedblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:58:00+00:00",
+      "expected_version": 5,
+      "tank": "plant-failure/eq",
+      "influent": "plant-failure/recovery-feed"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-failure/recovery-plan",
+      "command_id": "plant-failure/39:recovery-plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:59:00+00:00",
+      "expected_version": 6,
+      "tank": "plant-failure/eq",
+      "water": 40,
+      "cycle": 2,
+      "candidates": [
+        "plant-failure/main"
+      ],
+      "recovery": "低负荷恢复工次"
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/recover",
+      "command_id": "plant-failure/40:recover",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:00:00+00:00",
+      "expected_version": 1,
+      "plan": "plant-failure/recovery-plan",
+      "branches": {
+        "plant-failure/main": {
+          "id": "plant-failure/recovermain",
+          "water": 40,
+          "oxygen": 24,
+          "R": 24
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "settle",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/recovered",
+      "command_id": "plant-failure/41:recovered",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:01:00+00:00",
+      "expected_version": 4,
+      "reaction": "plant-failure/recovermain",
+      "separator": "plant-failure/sep",
+      "separator_version": 1,
+      "witness": "交接见证",
+      "H": 60,
+      "U": 60,
+      "W": 0,
+      "effluent": 40,
+      "return_water": 0,
+      "sludge_water": 0,
+      "product": "plant-failure/recoveredwater",
+      "raw": "plant-failure/recoveredraw",
+      "category": "普通"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "refused",
+      "PRODUCTION_PAUSED"
+    ],
+    "payload": {
+      "id": "plant-failure/premature",
+      "command_id": "plant-failure/42:premature",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:02:00+00:00",
+      "expected_version": 3,
+      "tank": "plant-failure/other",
+      "product": "plant-failure/recoveredwater"
+    }
+  },
+  {
+    "group": "process",
+    "action": "review",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/review",
+      "command_id": "plant-failure/43:review",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:03:00+00:00",
+      "expected_version": 5,
+      "pool": "plant-failure/main",
+      "settlement": "plant-failure/recovered"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/recovery-fill",
+      "command_id": "plant-failure/44:recovery-fill",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:04:00+00:00",
+      "expected_version": 3,
+      "tank": "plant-failure/other",
+      "product": "plant-failure/recoveredwater"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "refused",
+      "ABNORMAL_SOURCE"
+    ],
+    "payload": {
+      "id": "plant-failure/abnormal-fill",
+      "command_id": "plant-failure/45:abnormal-fill",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:05:00+00:00",
+      "expected_version": 4,
+      "tank": "plant-failure/other",
+      "product": "plant-failure/s1water"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "isolate",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/isolate",
+      "command_id": "plant-failure/46:isolate",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:06:00+00:00",
+      "expected_version": 1,
+      "source_kind": "product",
+      "source": "plant-failure/s1water",
+      "destination": "浑水隔离位",
+      "custodian": "生产班",
+      "witness": "隔离见证"
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/f12",
+      "command_id": "plant-failure/47:f12",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:07:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T01:07:00+00:00",
+      "end": "2026-01-01T01:07:00+00:00",
+      "material": {
+        "water": 40,
+        "B": 12,
+        "I": 0
+      },
+      "sample": {
+        "id": "plant-failure/f12lab",
+        "lab": "化验台",
+        "influent": "plant-failure/f12",
+        "start": "2026-01-01T01:07:00+00:00",
+        "end": "2026-01-01T01:07:00+00:00",
+        "at": "2026-01-01T01:07:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/f12blend",
+      "command_id": "plant-failure/48:f12blend",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:07:00+00:00",
+      "expected_version": 7,
+      "tank": "plant-failure/eq",
+      "influent": "plant-failure/f12"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-failure/pre-filter",
+      "command_id": "plant-failure/49:pre-filter",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:08:00+00:00",
+      "expected_version": 8,
+      "tank": "plant-failure/eq",
+      "water": 40,
+      "cycle": 1,
+      "candidates": [
+        "plant-failure/small"
+      ]
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "start",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/job",
+      "command_id": "plant-failure/50:job",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:09:00+00:00",
+      "expected_version": 1,
+      "raw": "plant-failure/s1raw",
+      "machine": "plant-failure/machine",
+      "drug": "plant-failure/drug",
+      "wet": 60010,
+      "allowance": 100
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/plant-segment",
+      "command_id": "plant-failure/51:plant-segment",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:10:00+00:00",
+      "expected_version": 1,
+      "job": "plant-failure/job",
+      "authorization": "plant-failure/job",
+      "wet": 60010,
+      "dose": 61,
+      "cake": {
+        "water": 20,
+        "D": 10
+      },
+      "filtrate": {
+        "water": 39,
+        "I": "12/5"
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "清洗",
+      "cake_id": "plant-failure/cake",
+      "filtrate_id": "plant-failure/filter"
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "plant-failure/filter-blend",
+      "command_id": "plant-failure/52:filter-blend",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:11:00+00:00",
+      "expected_version": 8,
+      "tank": "plant-failure/eq",
+      "influent": "plant-failure/filter",
+      "sample": {
+        "id": "plant-failure/filter-lab",
+        "lab": "厂内化验",
+        "influent": "plant-failure/filter",
+        "start": "2026-01-01T01:10:00+00:00",
+        "end": "2026-01-01T01:11:00+00:00",
+        "at": "2026-01-01T01:11:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "refused",
+      "STALE_VERSION"
+    ],
+    "payload": {
+      "id": "plant-failure/old-plan",
+      "command_id": "plant-failure/53:old-plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:12:00+00:00",
+      "expected_version": 1,
+      "plan": "plant-failure/pre-filter",
+      "branches": {
+        "plant-failure/small": {
+          "id": "plant-failure/old-plansmall",
+          "water": 40,
+          "oxygen": 12,
+          "R": 12
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "plant-failure/with-filter",
+      "command_id": "plant-failure/54:with-filter",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:13:00+00:00",
+      "expected_version": 9,
+      "tank": "plant-failure/eq",
+      "water": 79,
+      "cycle": 1,
+      "candidates": [
+        "plant-failure/small"
+      ]
+    }
+  }
+]

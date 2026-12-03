@@ -1,0 +1,845 @@
+[
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/machine",
+      "command_id": "sludge-failure/0:machine",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "machine",
+      "config": {
+        "max_wet": 120000,
+        "min_dose": 1,
+        "max_dose": 2,
+        "categories": [
+          "普通"
+        ]
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/drug",
+      "command_id": "sludge-failure/1:drug",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "drug",
+      "config": {
+        "stock": 300
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/receiver",
+      "command_id": "sludge-failure/2:receiver",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "receiver",
+      "config": {
+        "limit": 20000,
+        "categories": [
+          "普通"
+        ]
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/raw",
+      "command_id": "sludge-failure/3:raw",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 100,
+        "D": 20000,
+        "B": 20,
+        "I": 4
+      },
+      "source_pool": "sludge-failure/external",
+      "proof": "原泥期初证",
+      "category": "普通"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "start",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/job",
+      "command_id": "sludge-failure/4:job",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 1,
+      "raw": "sludge-failure/raw",
+      "machine": "sludge-failure/machine",
+      "drug": "sludge-failure/drug",
+      "wet": 120000,
+      "allowance": 200
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "refused",
+      "MATERIAL_BALANCE"
+    ],
+    "payload": {
+      "id": "sludge-failure/bad-balance",
+      "command_id": "sludge-failure/5:bad-balance",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 1,
+      "job": "sludge-failure/job",
+      "authorization": "sludge-failure/job",
+      "wet": 60000,
+      "dose": 60,
+      "cake": {
+        "water": 10,
+        "D": 10000
+      },
+      "filtrate": {
+        "water": 39,
+        "B": 10,
+        "I": 2
+      },
+      "loss": {
+        "water": 0
+      },
+      "loss_reason": "冲洗损失",
+      "cake_id": "sludge-failure/bad-balancecake",
+      "filtrate_id": "sludge-failure/bad-balancefilter"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "refused",
+      "DOSE_LIMIT"
+    ],
+    "payload": {
+      "id": "sludge-failure/bad-dose",
+      "command_id": "sludge-failure/6:bad-dose",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 1,
+      "job": "sludge-failure/job",
+      "authorization": "sludge-failure/job",
+      "wet": 60000,
+      "dose": 59,
+      "cake": {
+        "water": 10,
+        "D": 10000
+      },
+      "filtrate": {
+        "water": 39,
+        "B": 10,
+        "I": 2
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "冲洗损失",
+      "cake_id": "sludge-failure/bad-dosecake",
+      "filtrate_id": "sludge-failure/bad-dosefilter"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "refused",
+      "STALE_VERSION"
+    ],
+    "payload": {
+      "id": "sludge-failure/bad-version",
+      "command_id": "sludge-failure/7:bad-version",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 2,
+      "job": "sludge-failure/job",
+      "authorization": "sludge-failure/job",
+      "wet": 60000,
+      "dose": 60,
+      "cake": {
+        "water": 10,
+        "D": 10000
+      },
+      "filtrate": {
+        "water": 39,
+        "B": 10,
+        "I": 2
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "冲洗损失",
+      "cake_id": "sludge-failure/bad-versioncake",
+      "filtrate_id": "sludge-failure/bad-versionfilter"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/first",
+      "command_id": "sludge-failure/8:first",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 1,
+      "job": "sludge-failure/job",
+      "authorization": "sludge-failure/job",
+      "wet": 60000,
+      "dose": 60,
+      "cake": {
+        "water": 10,
+        "D": 10000
+      },
+      "filtrate": {
+        "water": 39,
+        "B": 10,
+        "I": 2
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "冲洗损失",
+      "cake_id": "sludge-failure/firstcake",
+      "filtrate_id": "sludge-failure/firstfilter"
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/eq",
+      "command_id": "sludge-failure/9:eq",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "equalizer",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/small",
+      "command_id": "sludge-failure/10:small",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 40,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 10,
+        "y": "1/4",
+        "previous": {
+          "M": 40,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/new-shift",
+      "command_id": "sludge-failure/11:new-shift",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "pool",
+      "config": {
+        "V": 200,
+        "O": 100,
+        "M": 100,
+        "k": "1/2",
+        "q": 1,
+        "f": 1,
+        "A": 1,
+        "max_I": 1000,
+        "min_M": 60,
+        "y": "1/4",
+        "previous": {
+          "M": 100,
+          "W": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "receive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/base",
+      "command_id": "sludge-failure/12:base",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 0,
+      "source": "来水口",
+      "start": "2026-01-01T00:02:00+00:00",
+      "end": "2026-01-01T00:02:00+00:00",
+      "material": {
+        "water": 40,
+        "B": 12,
+        "I": 0
+      },
+      "sample": {
+        "id": "sludge-failure/baselab",
+        "lab": "化验台",
+        "influent": "sludge-failure/base",
+        "start": "2026-01-01T00:02:00+00:00",
+        "end": "2026-01-01T00:02:00+00:00",
+        "at": "2026-01-01T00:02:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/baseblend",
+      "command_id": "sludge-failure/13:baseblend",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 1,
+      "tank": "sludge-failure/eq",
+      "influent": "sludge-failure/base"
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "sludge-failure/before-filter",
+      "command_id": "sludge-failure/14:before-filter",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 2,
+      "tank": "sludge-failure/eq",
+      "water": 40,
+      "cycle": 1,
+      "candidates": [
+        "sludge-failure/small"
+      ]
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "pause",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/pause",
+      "command_id": "sludge-failure/15:pause",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:03:00+00:00",
+      "expected_version": 2,
+      "job": "sludge-failure/job"
+    }
+  },
+  {
+    "group": "process",
+    "action": "blend",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/actual-filter",
+      "command_id": "sludge-failure/16:actual-filter",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:03:00+00:00",
+      "expected_version": 2,
+      "tank": "sludge-failure/eq",
+      "influent": "sludge-failure/firstfilter",
+      "sample": {
+        "id": "sludge-failure/actual-filter-lab",
+        "lab": "厂内化验",
+        "influent": "sludge-failure/firstfilter",
+        "start": "2026-01-01T00:02:00+00:00",
+        "end": "2026-01-01T00:03:00+00:00",
+        "at": "2026-01-01T00:03:00+00:00"
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "refused",
+      "STALE_VERSION"
+    ],
+    "payload": {
+      "id": "sludge-failure/old-before",
+      "command_id": "sludge-failure/17:old-before",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:03:00+00:00",
+      "expected_version": 1,
+      "plan": "sludge-failure/before-filter",
+      "branches": {
+        "sludge-failure/small": {
+          "id": "sludge-failure/old-beforesmall",
+          "water": 40,
+          "oxygen": 12,
+          "R": 12
+        }
+      }
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "HELD"
+    ],
+    "payload": {
+      "id": "sludge-failure/after-filter",
+      "command_id": "sludge-failure/18:after-filter",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:03:00+00:00",
+      "expected_version": 3,
+      "tank": "sludge-failure/eq",
+      "water": 79,
+      "cycle": 1,
+      "candidates": [
+        "sludge-failure/small"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "plan",
+    "expect": [
+      "accepted",
+      "SINGLE"
+    ],
+    "payload": {
+      "id": "sludge-failure/shift-plan",
+      "command_id": "sludge-failure/19:shift-plan",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:04:00+00:00",
+      "expected_version": 3,
+      "tank": "sludge-failure/eq",
+      "water": 79,
+      "cycle": 2,
+      "candidates": [
+        "sludge-failure/new-shift"
+      ]
+    }
+  },
+  {
+    "group": "process",
+    "action": "react",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/shift-actual",
+      "command_id": "sludge-failure/20:shift-actual",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:04:00+00:00",
+      "expected_version": 1,
+      "plan": "sludge-failure/shift-plan",
+      "branches": {
+        "sludge-failure/new-shift": {
+          "id": "sludge-failure/shift-actualnew-shift",
+          "water": 79,
+          "oxygen": 22,
+          "R": 22
+        }
+      }
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/first",
+      "command_id": "sludge-failure/redeliver-first",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:02:00+00:00",
+      "expected_version": 1,
+      "job": "sludge-failure/job",
+      "authorization": "sludge-failure/job",
+      "wet": 60000,
+      "dose": 60,
+      "cake": {
+        "water": 10,
+        "D": 10000
+      },
+      "filtrate": {
+        "water": 39,
+        "B": 10,
+        "I": 2
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "冲洗损失",
+      "cake_id": "sludge-failure/firstcake",
+      "filtrate_id": "sludge-failure/firstfilter"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "refused",
+      "AUTHORIZATION_INACTIVE"
+    ],
+    "payload": {
+      "id": "sludge-failure/late",
+      "command_id": "sludge-failure/22:late",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:04:00+00:00",
+      "expected_version": 3,
+      "job": "sludge-failure/job",
+      "authorization": "sludge-failure/job",
+      "wet": 60000,
+      "dose": 60,
+      "cake": {
+        "water": 10,
+        "D": 10000
+      },
+      "filtrate": {
+        "water": 39,
+        "B": 10,
+        "I": 2
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "冲洗损失",
+      "cake_id": "sludge-failure/latecake",
+      "filtrate_id": "sludge-failure/latefilter"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "resume",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/resume",
+      "command_id": "sludge-failure/23:resume",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:05:00+00:00",
+      "expected_version": 3,
+      "job": "sludge-failure/job",
+      "repair": "检修通过",
+      "machine_version": 1,
+      "drug_version": 2
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "confirm",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/last",
+      "command_id": "sludge-failure/24:last",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:06:00+00:00",
+      "expected_version": 4,
+      "job": "sludge-failure/job",
+      "authorization": "sludge-failure/resume",
+      "wet": 60000,
+      "dose": 60,
+      "cake": {
+        "water": 10,
+        "D": 10000
+      },
+      "filtrate": {
+        "water": 39,
+        "B": 10,
+        "I": 2
+      },
+      "loss": {
+        "water": 1
+      },
+      "loss_reason": "冲洗损失",
+      "cake_id": "sludge-failure/lastcake",
+      "filtrate_id": "sludge-failure/lastfilter"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "close",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/close",
+      "command_id": "sludge-failure/25:close",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:07:00+00:00",
+      "expected_version": 5,
+      "job": "sludge-failure/job"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "book",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/ship",
+      "command_id": "sludge-failure/26:ship",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:08:00+00:00",
+      "expected_version": 1,
+      "cake": "sludge-failure/firstcake",
+      "site": "sludge-failure/receiver",
+      "day": "2026-01-01"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "arrive",
+    "expect": [
+      "refused",
+      "CUSTODY_STATE"
+    ],
+    "payload": {
+      "id": "sludge-failure/wrong-order",
+      "command_id": "sludge-failure/27:wrong-order",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:09:00+00:00",
+      "expected_version": 1,
+      "shipment": "sludge-failure/ship",
+      "witness": "交接见证"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "load",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/load",
+      "command_id": "sludge-failure/28:load",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:10:00+00:00",
+      "expected_version": 1,
+      "shipment": "sludge-failure/ship",
+      "witness": "交接见证",
+      "carrier": "运输甲"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "arrive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/arrival",
+      "command_id": "sludge-failure/29:arrival",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:11:00+00:00",
+      "expected_version": 2,
+      "shipment": "sludge-failure/ship",
+      "witness": "交接见证"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "reject",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/reject",
+      "command_id": "sludge-failure/30:reject",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:12:00+00:00",
+      "expected_version": 3,
+      "shipment": "sludge-failure/ship",
+      "witness": "交接见证",
+      "reason": "站点拒收"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "relocate",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/back",
+      "command_id": "sludge-failure/31:back",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:13:00+00:00",
+      "expected_version": 4,
+      "cake": "sludge-failure/firstcake",
+      "destination": "plant_isolation",
+      "witness": "隔离签收"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "book",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/new-ship",
+      "command_id": "sludge-failure/32:new-ship",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:14:00+00:00",
+      "expected_version": 5,
+      "cake": "sludge-failure/firstcake",
+      "site": "sludge-failure/receiver",
+      "day": "2026-01-01"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "load",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/reload",
+      "command_id": "sludge-failure/33:reload",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:15:00+00:00",
+      "expected_version": 1,
+      "shipment": "sludge-failure/new-ship",
+      "witness": "交接见证",
+      "carrier": "运输乙"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "arrive",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/new-arrival",
+      "command_id": "sludge-failure/34:new-arrival",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:16:00+00:00",
+      "expected_version": 2,
+      "shipment": "sludge-failure/new-ship",
+      "witness": "交接见证"
+    }
+  },
+  {
+    "group": "sludge",
+    "action": "accept",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "sludge-failure/new-accept",
+      "command_id": "sludge-failure/35:new-accept",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:17:00+00:00",
+      "expected_version": 3,
+      "shipment": "sludge-failure/new-ship",
+      "witness": "交接见证"
+    }
+  }
+]

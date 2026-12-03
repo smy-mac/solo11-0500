@@ -1,0 +1,773 @@
+[
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/road",
+      "command_id": "reuse-failure/0:road",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "road",
+        "effective": "2026-01-01T00:00:00+00:00",
+        "limits": {
+          "B": 150,
+          "I": 50,
+          "D": 60
+        },
+        "contact": 30,
+        "valid": 120
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/cooling",
+      "command_id": "reuse-failure/1:cooling",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "cooling",
+        "effective": "2026-01-01T00:00:00+00:00",
+        "limits": {
+          "B": 100,
+          "I": 30,
+          "D": 30
+        },
+        "contact": 45,
+        "valid": 90
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "用途规则/cooling-v2",
+      "command_id": "reuse-failure/2:cooling-v2",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "cooling",
+        "effective": "2026-01-01T02:25:00+00:00",
+        "limits": {
+          "B": 100,
+          "I": 25,
+          "D": 30
+        },
+        "contact": 45,
+        "valid": 90
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/tank",
+      "command_id": "reuse-failure/3:tank",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "tank",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/other",
+      "command_id": "reuse-failure/4:other",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "tank",
+      "config": {
+        "capacity": 100
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/p60",
+      "command_id": "reuse-failure/5:p60",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 60,
+        "B": 8,
+        "I": 2,
+        "D": 2
+      },
+      "source_pool": "reuse-failure/external",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/p40",
+      "command_id": "reuse-failure/6:p40",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 40,
+        "B": 8,
+        "I": 2,
+        "D": 2
+      },
+      "source_pool": "reuse-failure/external",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/p-other",
+      "command_id": "reuse-failure/7:p-other",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 50,
+        "B": 8,
+        "I": 2,
+        "D": 2
+      },
+      "source_pool": "reuse-failure/external",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/fill-1",
+      "command_id": "reuse-failure/8:fill-1",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:01:00+00:00",
+      "expected_version": 1,
+      "tank": "reuse-failure/tank",
+      "product": "reuse-failure/p60"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/oldcontact",
+      "command_id": "reuse-failure/9:oldcontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "reuse-failure/tank",
+      "generation": 1,
+      "start": "2026-01-01T00:01:00+00:00",
+      "end": "2026-01-01T00:46:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/old",
+      "command_id": "reuse-failure/10:old",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:46:00+00:00",
+      "expected_version": 2,
+      "tank": "reuse-failure/tank",
+      "generation": 1,
+      "contact": "reuse-failure/oldcontact",
+      "sampled": "2026-01-01T00:46:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling"
+      ],
+      "values": {
+        "B": 80,
+        "I": 20,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/old-res",
+      "command_id": "reuse-failure/11:old-res",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:47:00+00:00",
+      "expected_version": 2,
+      "tank": "reuse-failure/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 5,
+      "start": "2026-01-01T00:47:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/fill-2",
+      "command_id": "reuse-failure/12:fill-2",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:48:00+00:00",
+      "expected_version": 2,
+      "tank": "reuse-failure/tank",
+      "product": "reuse-failure/p40"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "refused",
+      "RESERVATION_INACTIVE"
+    ],
+    "payload": {
+      "id": "reuse-failure/old-take",
+      "command_id": "reuse-failure/13:old-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:49:00+00:00",
+      "expected_version": 2,
+      "reservation": "reuse-failure/old-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 5
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/fill-other",
+      "command_id": "reuse-failure/14:fill-other",
+      "actor": "值班甲",
+      "at": "2026-01-01T00:49:00+00:00",
+      "expected_version": 1,
+      "tank": "reuse-failure/other",
+      "product": "reuse-failure/p-other"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/maincontact",
+      "command_id": "reuse-failure/15:maincontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:33:00+00:00",
+      "expected_version": 3,
+      "tank": "reuse-failure/tank",
+      "generation": 2,
+      "start": "2026-01-01T00:48:00+00:00",
+      "end": "2026-01-01T01:33:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/main",
+      "command_id": "reuse-failure/16:main",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:33:00+00:00",
+      "expected_version": 3,
+      "tank": "reuse-failure/tank",
+      "generation": 2,
+      "contact": "reuse-failure/maincontact",
+      "sampled": "2026-01-01T01:33:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling"
+      ],
+      "values": {
+        "B": 80,
+        "I": 20,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/other-samplecontact",
+      "command_id": "reuse-failure/17:other-samplecontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:34:00+00:00",
+      "expected_version": 2,
+      "tank": "reuse-failure/other",
+      "generation": 1,
+      "start": "2026-01-01T00:49:00+00:00",
+      "end": "2026-01-01T01:34:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/other-sample",
+      "command_id": "reuse-failure/18:other-sample",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:34:00+00:00",
+      "expected_version": 2,
+      "tank": "reuse-failure/other",
+      "generation": 1,
+      "contact": "reuse-failure/other-samplecontact",
+      "sampled": "2026-01-01T01:34:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling"
+      ],
+      "values": {
+        "B": 80,
+        "I": 20,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/road-res",
+      "command_id": "reuse-failure/19:road-res",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:35:00+00:00",
+      "expected_version": 3,
+      "tank": "reuse-failure/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 20,
+      "start": "2026-01-01T01:35:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/cool-res",
+      "command_id": "reuse-failure/20:cool-res",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:35:00+00:00",
+      "expected_version": 3,
+      "tank": "reuse-failure/tank",
+      "use": "cooling",
+      "user": "用户cooling",
+      "water": 20,
+      "start": "2026-01-01T01:35:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/road-take",
+      "command_id": "reuse-failure/21:road-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:36:00+00:00",
+      "expected_version": 1,
+      "reservation": "reuse-failure/road-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 20
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/cool-take",
+      "command_id": "reuse-failure/22:cool-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:37:00+00:00",
+      "expected_version": 1,
+      "reservation": "reuse-failure/cool-res",
+      "use": "cooling",
+      "user": "用户cooling",
+      "water": 20
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/unfulfilled",
+      "command_id": "reuse-failure/23:unfulfilled",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:38:00+00:00",
+      "expected_version": 5,
+      "tank": "reuse-failure/tank",
+      "use": "cooling",
+      "user": "用户cooling",
+      "water": 10,
+      "start": "2026-01-01T01:38:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "correct",
+    "expect": [
+      "refused",
+      "SAMPLE_SCOPE"
+    ],
+    "payload": {
+      "id": "reuse-failure/bad-correction",
+      "command_id": "reuse-failure/24:bad-correction",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:39:00+00:00",
+      "expected_version": 1,
+      "tank": "reuse-failure/other",
+      "sample": "reuse-failure/main",
+      "sampled": "2026-01-01T01:33:00+00:00",
+      "generation": 2,
+      "values": {
+        "B": 80,
+        "I": 40,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "correct",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/correction",
+      "command_id": "reuse-failure/25:correction",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:40:00+00:00",
+      "expected_version": 1,
+      "tank": "reuse-failure/tank",
+      "sample": "reuse-failure/main",
+      "sampled": "2026-01-01T01:33:00+00:00",
+      "generation": 2,
+      "values": {
+        "B": 80,
+        "I": 40,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "refused",
+      "RESERVATION_INACTIVE"
+    ],
+    "payload": {
+      "id": "reuse-failure/void-take",
+      "command_id": "reuse-failure/26:void-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:41:00+00:00",
+      "expected_version": 2,
+      "reservation": "reuse-failure/unfulfilled",
+      "use": "cooling",
+      "user": "用户cooling",
+      "water": 10
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "refused",
+      "ISOLATED"
+    ],
+    "payload": {
+      "id": "reuse-failure/isolated",
+      "command_id": "reuse-failure/27:isolated",
+      "actor": "值班甲",
+      "at": "2026-01-01T01:42:00+00:00",
+      "expected_version": 6,
+      "tank": "reuse-failure/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 1,
+      "start": "2026-01-01T01:42:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/againcontact",
+      "command_id": "reuse-failure/28:againcontact",
+      "actor": "值班甲",
+      "at": "2026-01-01T02:26:00+00:00",
+      "expected_version": 6,
+      "tank": "reuse-failure/tank",
+      "generation": 2,
+      "start": "2026-01-01T01:41:00+00:00",
+      "end": "2026-01-01T02:26:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "retest",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/again",
+      "command_id": "reuse-failure/29:again",
+      "actor": "值班甲",
+      "at": "2026-01-01T02:26:00+00:00",
+      "expected_version": 6,
+      "tank": "reuse-failure/tank",
+      "generation": 2,
+      "contact": "reuse-failure/againcontact",
+      "sampled": "2026-01-01T02:26:00+00:00",
+      "sampler": "采样员",
+      "method": "合成一版",
+      "rules": [
+        "用途规则/road",
+        "用途规则/cooling-v2"
+      ],
+      "values": {
+        "B": 80,
+        "I": 40,
+        "D": 20
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/restored",
+      "command_id": "reuse-failure/30:restored",
+      "actor": "值班甲",
+      "at": "2026-01-01T02:27:00+00:00",
+      "expected_version": 7,
+      "tank": "reuse-failure/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 10,
+      "start": "2026-01-01T02:27:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "refused",
+      "QUALITY_LIMIT"
+    ],
+    "payload": {
+      "id": "reuse-failure/blocked",
+      "command_id": "reuse-failure/31:blocked",
+      "actor": "值班甲",
+      "at": "2026-01-01T02:27:00+00:00",
+      "expected_version": 7,
+      "tank": "reuse-failure/tank",
+      "use": "cooling",
+      "user": "用户cooling",
+      "water": 10,
+      "start": "2026-01-01T02:27:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "resolve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/dispose",
+      "command_id": "reuse-failure/32:dispose",
+      "actor": "值班甲",
+      "at": "2026-01-01T02:28:00+00:00",
+      "expected_version": 1,
+      "case": "reuse-failure/cool-take",
+      "acknowledgement": "用户签收",
+      "outcome": "已执行供后处置"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/other-res",
+      "command_id": "reuse-failure/33:other-res",
+      "actor": "值班甲",
+      "at": "2026-01-01T02:29:00+00:00",
+      "expected_version": 2,
+      "tank": "reuse-failure/other",
+      "use": "road",
+      "user": "用户road",
+      "water": 20,
+      "start": "2026-01-01T02:29:00+00:00",
+      "end": "2026-01-01T02:40:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "reuse-failure/other-take",
+      "command_id": "reuse-failure/34:other-take",
+      "actor": "值班甲",
+      "at": "2026-01-01T02:30:00+00:00",
+      "expected_version": 1,
+      "reservation": "reuse-failure/other-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 20
+    }
+  }
+]
