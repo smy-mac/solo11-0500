@@ -52,10 +52,16 @@ python3 -B -m reclaimplant --db "$plant_db" process receive --file "$request_fil
 | `process` | `configure`, `receive`, `verify`, `blend` | 来水 `pending` 到 `verified`；`MISSING_EVIDENCE`、`SAMPLE_SCOPE`、`CAPACITY_EXCEEDED` |
 | `process` | `plan`, `react`, `settle`, `review` | 单池 `SINGLE`、均分 `SPLIT` 或 `HELD`；调节变化转 `recheck`；反应执行后实测二沉；`FLUX_LIMIT` 或 `SOLIDS_LOSS_LIMIT` 保存实物并暂停来源 |
 | `sludge` | `configure`, `opening`, `start`, `confirm`, `pause`, `resume`, `close` | `running`、`paused`、重新授权、`closed`；`MATERIAL_BALANCE`、`DOSE_LIMIT`、`AUTHORIZATION_INACTIVE` |
-| `sludge` | `book`, `load`, `arrive`, `accept`, `reject`, `relocate` | 预订、装运、待验、接收或拒收；实际异地搬运需要见证；`RECEIVER_CAPACITY`、`CATEGORY_BLOCKED`、`CUSTODY_STATE` |
+| `sludge` | `book`, `load`, `arrive`, `accept`, `reject`, `relocate` | 预订、装运、待验、接收或拒收；实际异地搬运需要见证；带封包清单的泥饼到站按封签逐包签收，余包交承运人隔离并可逐包再预订改位；`RECEIVER_CAPACITY`、`CATEGORY_BLOCKED`、`CUSTODY_STATE`、`SEAL_SELECTION` |
 | `reuse` | `configure`, `opening`, `fill`, `contact`, `sample`, `qualify`, `isolate` | 混入新世代、接触、采样、用途裁定、实物隔离；`SAMPLE_EXPIRED`、`QUALITY_LIMIT`、`RULE_SAMPLE_MISMATCH`、`CONFLICTING_SAMPLES` |
 | `reuse` | `reserve`, `take`, `expire`, `correct`, `retest`, `resolve` | 承诺 `reserved`、兑现 `fulfilled` 或作废 `void`；更正按用途追溯，处置 `open` 到 `closed` |
 
-普通拒绝包括 `INVALID_FIELDS`、`STALE_VERSION`、`IDENTITY_CONFLICT`、`NOT_CONFIGURED_OR_UNKNOWN` 和 `TIME_BACKWARD`。`audit` 展示库存与原始证据，并核对来水、调节、反应、二沉、原泥、脱水、缓冲、隔离和取水的分量。
+普通拒绝包括 `INVALID_FIELDS`、`STALE_VERSION`、`IDENTITY_CONFLICT`、`NOT_CONFIGURED_OR_UNKNOWN` 和 `TIME_BACKWARD`。`audit` 展示库存与原始证据，并核对来水、调节、反应、二沉、原泥、脱水、封包、缓冲、隔离和取水的分量。
+
+## 逐包签收
+
+`sludge confirm` 可随实做确认提交 `packages` 封包清单：每包有独立 `seal` 封签与实测的四项物料量，包内 `D` 须为正，全部封包的 `water`、`D`、`B`、`I` 各自加总须等于该段申报的泥饼，否则整段拒绝（`MATERIAL_BALANCE` 或 `INVALID_PACKAGE`），原泥余量、药剂库存与工单承诺均不变。带清单的泥饼仍整批 `book`、`load`、`arrive`，封包随批同行；收货端不能为凑额度重分包内物料。
+
+`accept` 须提交与签认见证对应的 `seals`。系统按站方当前允许的类别和当天干固体余额（站点额度扣去其他运输单仍占用的量，本单原预订的整批额度由本次实际签收量替代）在合格封包中选定整包组合：默认目标为可交接干固体最多，其次签收件数最多，再按封签字典序取定；签收后剩余空间必然放不下任何尚未接收的合格封包。提交的封签集合与选定不一致即 `SEAL_SELECTION` 退回重核，运输单与封包保留待验状态。签收后余包留在承运人隔离账上，可逐包 `book` 并凭搬运见证 `relocate` 改位启运；已签收封包由原站保管，原运输单与已签收封包不能再出运，重送签认只得到原回执。没有封包清单的旧泥饼仍按原方式整批签收或拒收。
 
 三组各有正常与失败夹具。`plant-*` 串联排泥、出水、生产暂停与恢复；`sludge-failure` 中压滤停机留下的滤液改变后续受理；`reuse-failure` 中迟到更正定位取水责任并按复测结果恢复用途。具体写请求字段与次序可在相应夹具中查阅。

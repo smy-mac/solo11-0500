@@ -6,7 +6,7 @@ from .store import Store, clock, number, require
 
 GROUPS = {
     'process': {'equalizer','pool','separator','influent','intake_sample','blend','plan','reaction','settlement','return','waste','product','review'},
-    'sludge': {'raw','machine','drug','job','segment','cake','receiver','shipment','transport'},
+    'sludge': {'raw','machine','drug','job','segment','cake','package','receiver','shipment','transport'},
     'reuse': {'product','tank','rule','fill','contact','sample','reservation','take','reassessment','case','isolation'},
 }
 CONFIGS = {
@@ -130,11 +130,11 @@ FIELDS = {
     'blend':'tank influent water sample', 'plan':'tank water cycle candidates recovery',
     'react':'plan branches', 'settle':'reaction separator separator_version witness H U W effluent return_water sludge_water product raw category',
     'review':'pool settlement', 'start':'raw machine drug wet allowance',
-    'confirm':'job authorization wet dose cake filtrate loss loss_reason cake_id filtrate_id',
+    'confirm':'job authorization wet dose cake filtrate loss loss_reason cake_id filtrate_id packages',
     'pause':'job', 'resume':'job machine_version drug_version repair', 'close':'job',
-    'book':'cake site day', 'load':'shipment witness carrier', 'arrive':'shipment witness',
-    'accept':'shipment witness', 'reject':'shipment witness reason',
-    'relocate':'cake destination witness carrier', 'fill':'tank product water',
+    'book':'cake site day package', 'load':'shipment witness carrier', 'arrive':'shipment witness',
+    'accept':'shipment witness seals', 'reject':'shipment witness reason',
+    'relocate':'cake destination witness carrier package', 'fill':'tank product water',
     'contact':'tank generation start end witness', 'sample':'tank generation contact sampled method sampler rules values',
     'retest':'tank generation contact sampled method sampler rules values', 'qualify':'tank use',
     'isolate':'source_kind source destination custodian witness', 'reserve':'tank use user water start end',
@@ -175,6 +175,15 @@ def audit(store,at=None,seq=None):
             cake = entities.get(('cake',row['cake']))
             filtrate = entities.get(('influent',row['filtrate']))
             check(row,cake and filtrate and filtrate['segment']==ident and vector(row['input'])==total([cake['material'],filtrate['original'],row['loss']]),'SEGMENT_BALANCE')
+        elif row['kind']=='cake':
+            seals = row.get('packages')
+            if seals is not None:
+                parts = matching('package','cake',ident)
+                check(row,sorted(r['id'] for r in parts)==sorted(seals) and total([r['material'] for r in parts])==vector(row['material']),'PACKAGE_BALANCE')
+        elif row['kind']=='package':
+            cake = entities.get(('cake',row['cake']))
+            segment = entities.get(('segment',row['segment']))
+            check(row,cake is not None and segment is not None and segment['cake']==cake['id'] and row['category']==cake['category'] and row['id'] in (cake.get('packages') or []),'PACKAGE_ORIGIN')
         elif row['kind']=='influent':
             transfers = [r['material'] for r in matching('blend','influent',ident)]
             check(row,vector(row['original'])==total([row['remaining'],*transfers]),'INFLUENT_BALANCE')
@@ -222,6 +231,10 @@ def audit(store,at=None,seq=None):
         elif kind in ('influent','product','raw'):
             material = vector(row['remaining'])
         elif kind=='cake':
+            if row.get('packages') is not None:
+                continue
+            material = vector(row['material'])
+        elif kind=='package':
             material = vector(row['material'])
         else:
             continue

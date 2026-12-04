@@ -34,12 +34,29 @@ def confirm(store,p):
     cake,filtrate,loss = (vector(p[k]) for k in ('cake','filtrate','loss'))
     require(incoming==total([cake,filtrate,loss]),'MATERIAL_BALANCE')
     require(filtrate['D']==0 and bool(p['loss_reason']),'INVALID_OUTPUT')
+    sealed = None
+    if p.get('packages') is not None:
+        require(isinstance(p['packages'],list) and p['packages'],'INVALID_PACKAGE')
+        sealed = []
+        for entry in p['packages']:
+            require(isinstance(entry,dict) and not (entry.keys()-{'seal','material'}),'INVALID_PACKAGE')
+            require(isinstance(entry.get('seal'),str) and bool(entry['seal']),'INVALID_PACKAGE')
+            material = vector(entry.get('material') or {})
+            require(material['D']>0,'INVALID_PACKAGE')
+            sealed.append((entry['seal'],material))
+        require(total([material for _,material in sealed])==cake,'MATERIAL_BALANCE')
     remaining = scale(raw['remaining'],1-ratio)
     store.put('raw',raw['id'],dict(raw,remaining=remaining,moisture=moisture(remaining)))
     store.put('drug',drug['id'],dict(drug,stock=number(drug['stock'])-dose))
     store.put('job',job['id'],dict(job,wet_left=number(job['wet_left'])-amount,drug_left=number(job['drug_left'])-dose))
     store.identity(p['cake_id'],'segment')
-    store.put('cake',p['cake_id'],dict(segment=p['id'],category=raw['category'],material=cake,location='plant',custodian='plant'),new=True)
+    body = dict(segment=p['id'],category=raw['category'],material=cake,location='plant',custodian='plant')
+    if sealed is not None:
+        body['packages'] = [seal for seal,_ in sealed]
+    store.put('cake',p['cake_id'],body,new=True)
+    for seal,material in sealed or []:
+        store.identity(seal,'segment')
+        store.put('package',seal,dict(cake=p['cake_id'],segment=p['id'],category=raw['category'],material=material,location='plant',custodian='plant'),new=True)
     store.identity(p['filtrate_id'],'segment')
     store.put('influent',p['filtrate_id'],dict(source='filtrate',segment=p['id'],start=p['at'],end=p['at'],original=filtrate,remaining=filtrate,status='pending'),new=True)
     store.put('segment',p['id'],dict(job=job['id'],raw=raw['id'],authorization=job['authorization'],input=incoming,wet=amount,dose=dose,cake=p['cake_id'],filtrate=p['filtrate_id'],loss=loss,loss_reason=p['loss_reason']),new=True)
