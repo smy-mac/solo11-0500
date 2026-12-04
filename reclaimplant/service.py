@@ -5,7 +5,7 @@ from .material import moisture, total, vector, wet
 from .store import Store, clock, number, require
 
 GROUPS = {
-    'process': {'equalizer','pool','separator','influent','intake_sample','blend','plan','reaction','settlement','return','waste','product','review'},
+    'process': {'equalizer','pool','separator','influent','intake_sample','blend','plan','reaction','settlement','settle_batch','settle_witness','return','waste','product','review'},
     'sludge': {'raw','machine','drug','job','segment','cake','receiver','shipment','transport'},
     'reuse': {'product','tank','rule','fill','contact','sample','reservation','take','reassessment','case','isolation'},
 }
@@ -91,7 +91,8 @@ def qualify(store,p):
 
 
 HANDLERS = {
-    'process': dict(receive=intake.receive,verify=intake.verify_pending,blend=intake.blend,plan=reactor.plan,react=reactor.react,settle=settler.settle,review=settler.review),
+    'process': dict(receive=intake.receive,verify=intake.verify_pending,blend=intake.blend,plan=reactor.plan,react=reactor.react,settle=settler.settle,review=settler.review,
+                    settle_open=settler.settle_open,settle_witness=settler.settle_witness,settle_close=settler.settle_close,settle_advice=settler.advice),
     'sludge': dict(start=dewater.start,confirm=dewater.confirm,book=dispatch.book,relocate=dispatch.relocate),
     'reuse': dict(fill=reservoir.fill,contact=reservoir.contact,sample=quality.sample,qualify=qualify,isolate=reservoir.isolate,reserve=delivery.reserve,take=delivery.take,correct=quality.correct,retest=quality.retest,expire=delivery.expire,resolve=delivery.resolve),
 }
@@ -129,6 +130,10 @@ FIELDS = {
     'receive':'segment start end source material sample', 'verify':'influent sample',
     'blend':'tank influent water sample', 'plan':'tank water cycle candidates recovery',
     'react':'plan branches', 'settle':'reaction separator separator_version witness H U W effluent return_water sludge_water product raw category',
+    'settle_open':'reaction separator separator_version witness H U W L HU effluent return_water sludge_water product raw category',
+    'settle_witness':'batch witness H U W L HU',
+    'settle_close':'batch witness H U W L',
+    'settle_advice':'batch',
     'review':'pool settlement', 'start':'raw machine drug wet allowance',
     'confirm':'job authorization wet dose cake filtrate loss loss_reason cake_id filtrate_id',
     'pause':'job', 'resume':'job machine_version drug_version repair', 'close':'job',
@@ -199,6 +204,14 @@ def audit(store,at=None,seq=None):
             if reaction:
                 water = total(row['portions'].values())
                 check(row,dict(water,D=0)==vector(reaction['output']) and water['D']==number(row['H']),'SEPARATION_BALANCE')
+        elif row['kind']=='settle_batch':
+            if row['status']=='closed':
+                report = entities.get(('settlement',row['settlement']))
+                check(row,report is not None and report['reaction']==row['reaction'],'BATCH_SETTLEMENT_MISSING')
+            if row.get('raw_released'):
+                check(row,entities.get(('raw',row['raw'])) is not None,'BATCH_RAW_MISSING')
+            if row.get('product_released'):
+                check(row,entities.get(('product',row['product'])) is not None,'BATCH_PRODUCT_MISSING')
         elif row['kind']=='take':
             check(row,total(row['parts'].values())==vector(row['material']) and number(row['water'])==number(row['material']['water']),'TAKE_BALANCE')
         elif row['kind']=='product':
