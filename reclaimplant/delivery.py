@@ -3,9 +3,9 @@ from .quality import decision
 from .store import clock, number, require
 
 
-def invalidate(store,tank,reason):
+def invalidate(store,tank,reason,use=None):
     for row in store.rows('reservation'):
-        if row['tank']==tank and row['status']=='reserved':
+        if row['tank']==tank and row['status']=='reserved' and (use is None or row['use']==use):
             store.put('reservation',row['id'],dict(row,status='void',reason=reason))
 
 

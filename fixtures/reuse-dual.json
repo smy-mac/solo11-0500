@@ -1,0 +1,560 @@
+[
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/rule-road",
+      "command_id": "dualcheck/0:road",
+      "actor": "值班甲",
+      "at": "2026-02-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "road",
+        "effective": "2026-02-01T00:00:00+00:00",
+        "limits": {
+          "B": 4,
+          "I": 50,
+          "D": 60
+        },
+        "contact": 30,
+        "valid": 120
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/rule-cooling",
+      "command_id": "dualcheck/1:cooling",
+      "actor": "值班甲",
+      "at": "2026-02-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "rule",
+      "config": {
+        "use": "cooling",
+        "effective": "2026-02-01T00:01:00+00:00",
+        "limits": {
+          "B": 6,
+          "I": 30,
+          "D": 30
+        },
+        "contact": 45,
+        "valid": 120
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "configure",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/tank",
+      "command_id": "dualcheck/2:tank",
+      "actor": "值班甲",
+      "at": "2026-02-01T00:00:00+00:00",
+      "expected_version": 0,
+      "kind": "tank",
+      "config": {
+        "capacity": 100,
+        "dual_check": true
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/p-a",
+      "command_id": "dualcheck/3:p-a",
+      "actor": "值班甲",
+      "at": "2026-02-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 50,
+        "B": 1,
+        "I": 1,
+        "D": 1
+      },
+      "source_pool": "dualcheck/external",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "opening",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/p-b",
+      "command_id": "dualcheck/4:p-b",
+      "actor": "值班甲",
+      "at": "2026-02-01T00:00:00+00:00",
+      "expected_version": 0,
+      "material": {
+        "water": 50,
+        "B": 1,
+        "I": 1,
+        "D": 1
+      },
+      "source_pool": "dualcheck/external",
+      "proof": "期初生产凭证",
+      "unpaused": true
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/fill-a",
+      "command_id": "dualcheck/5:fill-a",
+      "actor": "值班甲",
+      "at": "2026-02-01T00:01:00+00:00",
+      "expected_version": 1,
+      "tank": "dualcheck/tank",
+      "product": "dualcheck/p-a"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "fill",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/fill-b",
+      "command_id": "dualcheck/6:fill-b",
+      "actor": "值班甲",
+      "at": "2026-02-01T00:02:00+00:00",
+      "expected_version": 2,
+      "tank": "dualcheck/tank",
+      "product": "dualcheck/p-b"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/contact-1",
+      "command_id": "dualcheck/7:contact-1",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:00:00+00:00",
+      "expected_version": 3,
+      "tank": "dualcheck/tank",
+      "generation": 2,
+      "start": "2026-02-01T00:02:00+00:00",
+      "end": "2026-02-01T01:00:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/A",
+      "command_id": "dualcheck/8:A",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:00:00+00:00",
+      "expected_version": 3,
+      "tank": "dualcheck/tank",
+      "generation": 2,
+      "contact": "dualcheck/contact-1",
+      "sampled": "2026-02-01T01:00:00+00:00",
+      "sampler": "采样员甲",
+      "method": "双检合成法",
+      "laboratory": "实验室一",
+      "analyzer": "分析仪一",
+      "rules": [
+        "dualcheck/rule-road",
+        "dualcheck/rule-cooling"
+      ],
+      "values": {
+        "B": 3,
+        "I": 2,
+        "D": 2
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/B",
+      "command_id": "dualcheck/9:B",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:00:00+00:00",
+      "expected_version": 3,
+      "tank": "dualcheck/tank",
+      "generation": 2,
+      "contact": "dualcheck/contact-1",
+      "sampled": "2026-02-01T01:00:00+00:00",
+      "sampler": "采样员乙",
+      "method": "双检合成法",
+      "laboratory": "实验室二",
+      "analyzer": "分析仪二",
+      "rules": [
+        "dualcheck/rule-road",
+        "dualcheck/rule-cooling"
+      ],
+      "values": {
+        "B": 3,
+        "I": 2,
+        "D": 2
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/C",
+      "command_id": "dualcheck/10:C",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:00:00+00:00",
+      "expected_version": 3,
+      "tank": "dualcheck/tank",
+      "generation": 2,
+      "contact": "dualcheck/contact-1",
+      "sampled": "2026-02-01T01:00:00+00:00",
+      "sampler": "采样员丙",
+      "method": "双检合成法",
+      "laboratory": "实验室三",
+      "analyzer": "分析仪三",
+      "rules": [
+        "dualcheck/rule-road",
+        "dualcheck/rule-cooling"
+      ],
+      "values": {
+        "B": 3,
+        "I": 2,
+        "D": 2
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/road-res",
+      "command_id": "dualcheck/11:road-res",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:05:00+00:00",
+      "expected_version": 3,
+      "tank": "dualcheck/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 40,
+      "start": "2026-02-01T01:05:00+00:00",
+      "end": "2026-02-01T03:00:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/cool-res",
+      "command_id": "dualcheck/12:cool-res",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:05:00+00:00",
+      "expected_version": 3,
+      "tank": "dualcheck/tank",
+      "use": "cooling",
+      "user": "用户cooling",
+      "water": 20,
+      "start": "2026-02-01T01:05:00+00:00",
+      "end": "2026-02-01T03:00:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/road-take-1",
+      "command_id": "dualcheck/13:road-take-1",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:10:00+00:00",
+      "expected_version": 1,
+      "reservation": "dualcheck/road-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 20
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "correct",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/withdraw-A",
+      "command_id": "dualcheck/14:withdraw-A",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:20:00+00:00",
+      "expected_version": 1,
+      "tank": "dualcheck/tank",
+      "sample": "dualcheck/A",
+      "sampled": "2026-02-01T01:00:00+00:00",
+      "generation": 2,
+      "reason": "实验室撤回检测报告"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/road-take-2",
+      "command_id": "dualcheck/15:road-take-2",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:25:00+00:00",
+      "expected_version": 2,
+      "reservation": "dualcheck/road-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 10
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "correct",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/correct-C",
+      "command_id": "dualcheck/16:correct-C",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:35:00+00:00",
+      "expected_version": 1,
+      "tank": "dualcheck/tank",
+      "sample": "dualcheck/C",
+      "sampled": "2026-02-01T01:00:00+00:00",
+      "generation": 2,
+      "values": {
+        "B": 5,
+        "I": 2,
+        "D": 2
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "refused",
+      "RESERVATION_INACTIVE"
+    ],
+    "payload": {
+      "id": "dualcheck/road-take-3",
+      "command_id": "dualcheck/17:road-take-3",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:40:00+00:00",
+      "expected_version": 4,
+      "reservation": "dualcheck/road-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 1
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/cool-take-1",
+      "command_id": "dualcheck/18:cool-take-1",
+      "actor": "值班甲",
+      "at": "2026-02-01T01:45:00+00:00",
+      "expected_version": 1,
+      "reservation": "dualcheck/cool-res",
+      "use": "cooling",
+      "user": "用户cooling",
+      "water": 20
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "contact",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/contact-2",
+      "command_id": "dualcheck/19:contact-2",
+      "actor": "值班甲",
+      "at": "2026-02-01T02:10:00+00:00",
+      "expected_version": 6,
+      "tank": "dualcheck/tank",
+      "generation": 2,
+      "start": "2026-02-01T01:36:00+00:00",
+      "end": "2026-02-01T02:10:00+00:00",
+      "witness": "值班见证"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/A2",
+      "command_id": "dualcheck/20:A2",
+      "actor": "值班甲",
+      "at": "2026-02-01T02:10:00+00:00",
+      "expected_version": 6,
+      "tank": "dualcheck/tank",
+      "generation": 2,
+      "contact": "dualcheck/contact-2",
+      "sampled": "2026-02-01T02:10:00+00:00",
+      "sampler": "采样员甲",
+      "method": "双检合成法",
+      "laboratory": "实验室一",
+      "analyzer": "分析仪一",
+      "rules": [
+        "dualcheck/rule-road",
+        "dualcheck/rule-cooling"
+      ],
+      "values": {
+        "B": 3,
+        "I": 2,
+        "D": 2
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "sample",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/B2",
+      "command_id": "dualcheck/21:B2",
+      "actor": "值班甲",
+      "at": "2026-02-01T02:10:00+00:00",
+      "expected_version": 6,
+      "tank": "dualcheck/tank",
+      "generation": 2,
+      "contact": "dualcheck/contact-2",
+      "sampled": "2026-02-01T02:10:00+00:00",
+      "sampler": "采样员乙",
+      "method": "双检合成法",
+      "laboratory": "实验室二",
+      "analyzer": "分析仪二",
+      "rules": [
+        "dualcheck/rule-road",
+        "dualcheck/rule-cooling"
+      ],
+      "values": {
+        "B": 3,
+        "I": 2,
+        "D": 2
+      }
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "reserve",
+    "expect": [
+      "accepted",
+      "OK"
+    ],
+    "payload": {
+      "id": "dualcheck/new-road-res",
+      "command_id": "dualcheck/22:new-road-res",
+      "actor": "值班甲",
+      "at": "2026-02-01T02:15:00+00:00",
+      "expected_version": 6,
+      "tank": "dualcheck/tank",
+      "use": "road",
+      "user": "用户road",
+      "water": 5,
+      "start": "2026-02-01T02:15:00+00:00",
+      "end": "2026-02-01T03:00:00+00:00"
+    }
+  },
+  {
+    "group": "reuse",
+    "action": "take",
+    "expect": [
+      "refused",
+      "RESERVATION_INACTIVE"
+    ],
+    "payload": {
+      "id": "dualcheck/old-road-retry",
+      "command_id": "dualcheck/23:old-road-retry",
+      "actor": "值班甲",
+      "at": "2026-02-01T02:20:00+00:00",
+      "expected_version": 4,
+      "reservation": "dualcheck/road-res",
+      "use": "road",
+      "user": "用户road",
+      "water": 1
+    }
+  }
+]

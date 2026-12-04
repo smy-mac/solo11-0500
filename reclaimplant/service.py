@@ -21,9 +21,17 @@ def configure(store,p,group):
     require(kind in CONFIGS[group],'INVALID_CONFIG_KIND')
     old = store.get(kind,p['id'],True)
     values = p['config']
-    extra = {'pool':{'M','previous'},'machine':{'categories'},'receiver':{'categories'},'rule':{'use','effective','limits'}}
+    extra = {'pool':{'M','previous'},'machine':{'categories'},'receiver':{'categories'},'rule':{'use','effective','limits'},'tank':{'dual_check'}}
     require(not (values.keys()-set(CONFIGS[group][kind])-extra.get(kind,set())),'INVALID_FIELDS')
     cfg = {k:number(values[k]) for k in CONFIGS[group][kind]}
+    if kind=='tank':
+        if 'dual_check' in values:
+            require(isinstance(values['dual_check'],bool),'INVALID_FIELDS')
+            cfg['dual_check']=values['dual_check']
+        elif old:
+            cfg['dual_check']=old.get('dual_check',False)
+        else:
+            cfg['dual_check']=False
     if old:
         store.expect(old,p['expected_version'])
     else:
@@ -135,8 +143,8 @@ FIELDS = {
     'book':'cake site day', 'load':'shipment witness carrier', 'arrive':'shipment witness',
     'accept':'shipment witness', 'reject':'shipment witness reason',
     'relocate':'cake destination witness carrier', 'fill':'tank product water',
-    'contact':'tank generation start end witness', 'sample':'tank generation contact sampled method sampler rules values',
-    'retest':'tank generation contact sampled method sampler rules values', 'qualify':'tank use',
+    'contact':'tank generation start end witness', 'sample':'tank generation contact sampled method sampler laboratory analyzer rules values',
+    'retest':'tank generation contact sampled method sampler laboratory analyzer rules values', 'qualify':'tank use',
     'isolate':'source_kind source destination custodian witness', 'reserve':'tank use user water start end',
     'take':'reservation use user water', 'expire':'reservation reason',
     'correct':'sample tank generation sampled reason values', 'resolve':'case acknowledgement outcome',

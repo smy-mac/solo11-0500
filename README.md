@@ -56,6 +56,14 @@ python3 -B -m reclaimplant --db "$plant_db" process receive --file "$request_fil
 | `reuse` | `configure`, `opening`, `fill`, `contact`, `sample`, `qualify`, `isolate` | 混入新世代、接触、采样、用途裁定、实物隔离；`SAMPLE_EXPIRED`、`QUALITY_LIMIT`、`RULE_SAMPLE_MISMATCH`、`CONFLICTING_SAMPLES` |
 | `reuse` | `reserve`, `take`, `expire`, `correct`, `retest`, `resolve` | 承诺 `reserved`、兑现 `fulfilled` 或作废 `void`；更正按用途追溯，处置 `open` 到 `closed` |
 
+### 可按罐启用的双检放行
+
+`tank` 配置带 `"dual_check": true` 即对该罐启用双检；未启用的罐继续沿用单份样本裁决与既有取水请求。双检罐登记样本（`sample`/`retest`）必须带 `laboratory` 与 `analyzer` 身份。同罐、同混合世代、同一采样时点的两份报告，只有实验室和分析仪都不同才构成独立复核对。两份报告都须满足该用途规则版本、接触时长、有效期和各项限值。
+
+裁决只看最新采样时点的现存有效报告，不回退更老一轮：该时点有效报告对某用途的达标结论有分歧时直接停用该用途（`CONFLICTING_SAMPLES`），不能挑两份达标报告绕过；没有任何独立复核对时返回 `INDEPENDENT_REVIEW_MISSING`。
+
+交水采用**全量签入**做法：取水回执冻结当时可采信的全部报告快照（实验室、分析仪、采样时点、接触、规则、限值）与全部独立关系，以及适用规则和实取来源份额。更正到达后，旧交付只沿回执内报告的更正链（同一 `root` 的叶子）复核，后来才入账的同轮报告不能补写为当时依据；回执内仍存在一对独立合格报告则交付继续有效，否则按该笔取水开处置单，但实取水量与来源份额仍按原回执。当前余水与新承诺始终重读该轮现存报告，与旧凭据分离。更正只作废放行结论翻负用途的预留（原因 `QUALITY_CORRECTION`），其他用途的承诺保留；同一更正重放不重复开单。
+
 普通拒绝包括 `INVALID_FIELDS`、`STALE_VERSION`、`IDENTITY_CONFLICT`、`NOT_CONFIGURED_OR_UNKNOWN` 和 `TIME_BACKWARD`。`audit` 展示库存与原始证据，并核对来水、调节、反应、二沉、原泥、脱水、缓冲、隔离和取水的分量。
 
 三组各有正常与失败夹具。`plant-*` 串联排泥、出水、生产暂停与恢复；`sludge-failure` 中压滤停机留下的滤液改变后续受理；`reuse-failure` 中迟到更正定位取水责任并按复测结果恢复用途。具体写请求字段与次序可在相应夹具中查阅。

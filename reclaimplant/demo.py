@@ -4,7 +4,7 @@ from pathlib import Path
 from .service import audit, execute
 
 FIXTURES = Path(__file__).resolve().parent.parent/'fixtures'
-DEFAULTS = ('process-normal','process-failure','sludge-normal','sludge-failure','reuse-normal','reuse-failure','plant-normal','plant-failure')
+DEFAULTS = ('process-normal','process-failure','sludge-normal','sludge-failure','reuse-normal','reuse-failure','reuse-dual','plant-normal','plant-failure')
 
 
 def replay(store, fixture=None):
