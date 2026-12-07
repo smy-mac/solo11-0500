@@ -6,7 +6,7 @@ from .store import Store, clock, number, require
 
 GROUPS = {
     'process': {'equalizer','pool','separator','influent','intake_sample','blend','plan','reaction','settlement','return','waste','product','review'},
-    'sludge': {'raw','machine','drug','job','segment','cake','receiver','shipment','transport'},
+    'sludge': {'raw','machine','drug','job','segment','cake','receiver','shipment','transport','count'},
     'reuse': {'product','tank','rule','fill','contact','sample','reservation','take','reassessment','case','isolation'},
 }
 CONFIGS = {
@@ -28,6 +28,11 @@ def configure(store,p,group):
         store.expect(old,p['expected_version'])
     else:
         require(p['expected_version']==0,'STALE_VERSION')
+    if kind=='drug' and old and old.get('count_managed'):
+        # 已纳入盘点管理的药剂，实存只能由带见证的 sludge count 重新核量，
+        # 原 configure 入口不得直接盖掉库存。
+        require(False,'DRUG_COUNT_MANAGED',drug=p['id'],
+                hint='该药剂已纳入盘点管理，实存变动请走 sludge count')
     if kind in ('equalizer','tank'):
         cfg = dict(old or dict(parts={}),**cfg)
         require(total(cfg['parts'].values())['water']<=cfg['capacity'],'CAPACITY_EXCEEDED')
@@ -92,7 +97,7 @@ def qualify(store,p):
 
 HANDLERS = {
     'process': dict(receive=intake.receive,verify=intake.verify_pending,blend=intake.blend,plan=reactor.plan,react=reactor.react,settle=settler.settle,review=settler.review),
-    'sludge': dict(start=dewater.start,confirm=dewater.confirm,book=dispatch.book,relocate=dispatch.relocate),
+    'sludge': dict(start=dewater.start,confirm=dewater.confirm,count=dewater.count,book=dispatch.book,relocate=dispatch.relocate),
     'reuse': dict(fill=reservoir.fill,contact=reservoir.contact,sample=quality.sample,qualify=qualify,isolate=reservoir.isolate,reserve=delivery.reserve,take=delivery.take,correct=quality.correct,retest=quality.retest,expire=delivery.expire,resolve=delivery.resolve),
 }
 for action in ('pause','resume','close'):
@@ -104,6 +109,10 @@ for group in GROUPS:
     if group!='process':
         HANDLERS[group]['opening'] = partial(opening,group=group)
 GROUPS['reuse'].add('qualification')
+# 盘点命令的兼容动作名（同一事务处理器；字段信封在 FIELDS 定义后补齐）。
+COUNT_ALIASES = ('stocktake','inventory','stock-count','count-stock','inventory-count')
+for alias in COUNT_ALIASES:
+    HANDLERS['sludge'][alias] = dewater.count
 
 
 def list_rows(store,group=None,at=None,seq=None):
@@ -131,6 +140,7 @@ FIELDS = {
     'react':'plan branches', 'settle':'reaction separator separator_version witness H U W effluent return_water sludge_water product raw category',
     'review':'pool settlement', 'start':'raw machine drug wet allowance',
     'confirm':'job authorization wet dose cake filtrate loss loss_reason cake_id filtrate_id',
+    'count':'drug drug_id drug_version witness count_witness proof witnessed_by evidence stock actual_stock counted_stock actual counted cuts items reports counts jobs allocations float_policy float_owner',
     'pause':'job', 'resume':'job machine_version drug_version repair', 'close':'job',
     'book':'cake site day', 'load':'shipment witness carrier', 'arrive':'shipment witness',
     'accept':'shipment witness', 'reject':'shipment witness reason',
@@ -142,6 +152,8 @@ FIELDS = {
     'correct':'sample tank generation sampled reason values', 'resolve':'case acknowledgement outcome',
 }
 ENVELOPE = {'id','command_id','actor','at','received_at','expected_version'}
+for alias in COUNT_ALIASES:
+    FIELDS[alias] = FIELDS['count']
 
 
 def execute(store,group,action,payload,fault=None):
